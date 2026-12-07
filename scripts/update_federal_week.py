@@ -243,15 +243,24 @@ def main() -> None:
         )
 
     data = load_rates(path)
-    existing = {
-        week.get("weekEnding")
-        for week in data["federalWeeks"]
-        if isinstance(week, dict)
-    }
+    existing_dates = []
+    for week in data["federalWeeks"]:
+        if not isinstance(week, dict) or not week.get("weekEnding"):
+            continue
+        try:
+            existing_dates.append(datetime.strptime(week["weekEnding"], "%Y-%m-%d").date())
+        except ValueError:
+            fail(f"rates.json has an invalid weekEnding: {week['weekEnding']!r}")
+    if not existing_dates:
+        fail(f"{path} has no federalWeeks with a weekEnding date")
+    latest_existing = max(existing_dates)
+    # Only append weeks after the latest entry already in the file. The FRED
+    # CSV includes the full history back to 1962; rates.json is a recent window
+    # and must stay strictly increasing.
     new_weeks = [
         (observed, rate)
         for observed, rate in observations
-        if observed.isoformat() not in existing and observed <= expected_friday
+        if observed > latest_existing and observed <= expected_friday
     ]
     if not new_weeks:
         message = (
