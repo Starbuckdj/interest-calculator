@@ -1,0 +1,56 @@
+name: Update federal judgment rate
+
+on:
+  schedule:
+    # H.15 / FRED WGS1YR typically posts Monday around 1:15 PM PT (21:15 UTC).
+    - cron: "15 22 * * 1" # 2:15 PM Pacific Time on Monday
+    - cron: "0 0 * * 2" # 4:00 PM Pacific Time Monday retry (00:00 UTC Tuesday)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-federal-rate
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch official rate and update rates.json
+        id: update
+        run: python3 scripts/update_federal_week.py --rates rates.json
+
+      - name: Validate rates.json
+        if: steps.update.outputs.added == 'true'
+        run: python3 scripts/validate_rates.py rates.json
+
+      - name: Open pull request for review
+        if: steps.update.outputs.added == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_TITLE: ${{ steps.update.outputs.title }}
+          PR_BODY: ${{ steps.update.outputs.body }}
+          BRANCH: ${{ steps.update.outputs.branch }}
+        run: |
+          set -euo pipefail
+          if [ -z "${BRANCH}" ]; then
+            echo "Update script did not provide a branch name"
+            exit 1
+          fi
+          if gh pr list --head "${BRANCH}" --state open --json number --jq 'length' | grep -vq '^0$'; then
+            echo "A pull request for ${BRANCH} is already open; leaving it for review."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "${BRANCH}"
+          git add rates.json
+          git commit -m "${PR_TITLE}"
+          git push -u origin "${BRANCH}"
+          gh pr create --title "${PR_TITLE}" --body "${PR_BODY}" --base main --head "${BRANCH}"
+          echo "Opened a pull request for review. This workflow does not merge it."
