@@ -155,7 +155,7 @@ def format_rate(rate: float) -> float:
 
 def format_week_line(week_ending: date, rate: float) -> str:
     return (
-        ' {{"weekEnding": "{}", "rate": {:.2f}, '
+        '    {{"weekEnding": "{}", "rate": {:.2f}, '
         '"judgmentStart": "{}", "judgmentEnd": "{}"}}'
     ).format(
         week_ending.isoformat(),
@@ -179,12 +179,13 @@ def write_federal_updates(path: Path, new_weeks: list[tuple[date, float]], versi
     if n != 1:
         fail(f"could not update the version field in {path}")
 
-    pattern = r'("federalWeeks": \[\n(?: \{[^\n]+\},\n)* \{[^\n]+\})\n \],'
+    pattern = r'("federalWeeks": \[\n(?:[ \t]*\{[^\n]+\},\n)*[ \t]*\{[^\n]+\})\n[ \t]*\],'
     match = re.search(pattern, updated)
     if not match:
         fail(f"could not find the federalWeeks array to append to in {path}")
     lines = [format_week_line(week_ending, rate) for week_ending, rate in new_weeks]
-    replacement = match.group(1) + ",\n" + ",\n".join(lines) + "\n ],"
+    closing_indent = "  " if match.group(0).endswith("  ],") else " "
+    replacement = match.group(1) + ",\n" + ",\n".join(lines) + "\n" + closing_indent + "],"
     updated = updated[: match.start()] + replacement + updated[match.end() :]
     try:
         data = json.loads(updated)
