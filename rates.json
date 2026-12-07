@@ -46,5 +46,20 @@
         {"start": "2026-12-01", "end": "2026-12-31", "general": 12, "tortPrivate": 9, "tortPublic": 6.298, "source": "https://lawfilesext.leg.wa.gov/Law/CRO/WSRhtm/rates.htm"}
       ]
     }
+  },
+  "datedRates": {
+    "northDakota": {
+      "post": [
+        {"start": "2027-01-01", "end": "2027-12-31", "rate": 10.00, "source": "https://www.ndcourts.gov/state-court-administration/interest-rate-on-judgments"}
+      ]
+    },
+    "newHampshire": {
+      "pre": [
+        {"start": "2027-01-01", "end": "2027-12-31", "rate": 6.25, "source": "https://www.courts.nh.gov/our-courts/superior-court/civil/civil-interest-rates"}
+      ],
+      "post": [
+        {"start": "2027-01-01", "end": "2027-12-31", "rate": 6.25, "source": "https://www.courts.nh.gov/our-courts/superior-court/civil/civil-interest-rates"}
+      ]
+    }
   }
 }
