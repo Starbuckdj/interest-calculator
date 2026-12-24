@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "2026-12-07",
+  "version": "2026-12-24",
   "federalWeeks": [
     {"weekEnding": "2026-09-04", "rate": 4.15, "judgmentStart": "2026-09-07", "judgmentEnd": "2026-09-13"},
     {"weekEnding": "2026-09-11", "rate": 4.24, "judgmentStart": "2026-09-14", "judgmentEnd": "2026-09-20"},
@@ -20,7 +20,8 @@
     "texas": {
       "post": [
         {"start": "2026-11-01", "end": "2026-11-30", "rate": 7.00, "source": "https://occc.texas.gov/wp-content/uploads/2026/10/10-21-2026.pdf"},
-        {"start": "2026-12-01", "end": "2026-12-31", "rate": 7.00, "source": "https://occc.texas.gov/wp-content/uploads/2026/11/11-18-2026.pdf"}
+        {"start": "2026-12-01", "end": "2026-12-31", "rate": 7.00, "source": "https://occc.texas.gov/wp-content/uploads/2026/11/11-18-2026.pdf"},
+        {"start": "2027-01-01", "end": "2027-01-31", "rate": 7.25, "source": "https://occc.texas.gov/publications/interest-rates/"}
       ]
     },
     "tennessee": {
@@ -37,7 +38,8 @@
     "iowa": {
       "post": [
         {"end": "2026-11-08", "rate": 6.47, "source": "https://www.iowacourts.gov/iowa-courts/district-court/post-judgment-interest-table"},
-        {"start": "2026-11-09", "rate": 6.28, "source": "https://www.iowacourts.gov/iowa-courts/district-court/post-judgment-interest-table"}
+        {"start": "2026-11-09", "end": "2026-12-07", "rate": 6.28, "source": "https://www.iowacourts.gov/iowa-courts/district-court/post-judgment-interest-table"},
+        {"start": "2026-12-08", "rate": 6.67, "source": "https://www.iowacourts.gov/iowa-courts/district-court/post-judgment-interest-table"}
       ]
     },
     "washington": {
@@ -59,6 +61,58 @@
       ],
       "post": [
         {"start": "2027-01-01", "end": "2027-12-31", "rate": 6.25, "source": "https://www.courts.nh.gov/our-courts/superior-court/civil/civil-interest-rates"}
+      ]
+    },
+    "arizona": {
+      "pre": [
+        {"start": "2026-12-10", "rate": 8.25, "source": "https://www.federalreserve.gov/releases/h15/"}
+      ],
+      "post": [
+        {"start": "2026-12-10", "rate": 8.25, "source": "https://www.federalreserve.gov/releases/h15/"}
+      ]
+    },
+    "georgia": {
+      "post": [
+        {"start": "2026-12-10", "rate": 10.25, "source": "https://www.federalreserve.gov/releases/h15/"}
+      ]
+    },
+    "delaware": {
+      "pre": [
+        {"start": "2026-12-10", "rate": 9.25, "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm"}
+      ],
+      "post": [
+        {"start": "2026-12-10", "rate": 9.25, "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm"}
+      ]
+    },
+    "arkansas": {
+      "post": [
+        {"start": "2026-12-10", "rate": 6.25, "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm"}
+      ]
+    },
+    "louisiana": {
+      "pre": [
+        {"start": "2027-01-01", "end": "2027-12-31", "rate": 7.25, "source": "https://ofi.la.gov/legal/statutes-rules-policies-opinions/judicial-interest-rates/"}
+      ],
+      "post": [
+        {"start": "2027-01-01", "end": "2027-12-31", "rate": 7.25, "source": "https://ofi.la.gov/legal/statutes-rules-policies-opinions/judicial-interest-rates/"}
+      ]
+    },
+    "wisconsin": {
+      "post": [
+        {"start": "2027-01-01", "end": "2027-06-30", "rate": 8.25, "source": "https://www.wicourts.gov/services/public/selfhelp/docs/interestrate.pdf"}
+      ]
+    },
+    "texas": {
+      "pre": [
+        {"start": "2027-01-01", "end": "2027-01-31", "rate": 7.25, "source": "https://occc.texas.gov/publications/interest-rates/"}
+      ]
+    },
+    "florida": {
+      "pre": [
+        {"start": "2027-01-01", "end": "2027-03-31", "rate": 7.81, "source": "https://www.myfloridacfo.com/division/aa/audits-reports/judgment-interest-rates"}
+      ],
+      "post": [
+        {"start": "2027-01-01", "end": "2027-03-31", "rate": 7.81, "source": "https://www.myfloridacfo.com/division/aa/audits-reports/judgment-interest-rates"}
       ]
     }
   }
